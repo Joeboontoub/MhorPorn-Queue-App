@@ -1,0 +1,53 @@
+<resources>
+    <string name="app_name">MhorPorn Queue</string>
+    <string name="header_title">หมอพรออนไลน์</string>
+    <string name="header_subtitle">จองคิวพบแพทย์จากที่บ้าน รอที่บ้านได้ แอปจะแจ้งเตือนเมื่อใกล้ถึงคิว</string>
+
+    <!-- Booking -->
+    <string name="booking_title">จองคิวของวันนี้</string>
+    <string name="id_card">เลขบัตรประชาชน (13 หลัก)</string>
+    <string name="first_name">ชื่อ</string>
+    <string name="last_name">นามสกุล</string>
+    <string name="phone">เบอร์โทรศัพท์</string>
+    <string name="symptom">อาการเบื้องต้น (ไม่บังคับ)</string>
+    <string name="book_button">จองคิว</string>
+    <string name="booking_hint">เมื่อมาถึง กรุณาแสดงบัตรประชาชนที่จุดคัดกรอง</string>
+    <string name="find_link">จองไว้แล้ว? ค้นหาคิวของฉัน</string>
+    <string name="find_title">ค้นหาคิวของฉัน</string>
+    <string name="find_button">ค้นหา</string>
+    <string name="find_not_found">ไม่พบคิวที่ยังไม่เสร็จของวันนี้ กรุณาตรวจสอบเลขบัตรและเบอร์โทร</string>
+    <string name="notification_denied">ไม่ได้อนุญาตการแจ้งเตือน แอปจะเตือนไม่ได้เมื่อใกล้ถึงคิว (เปิดได้ในการตั้งค่า)</string>
+
+    <!-- Status -->
+    <string name="your_queue">หมายเลขคิวของคุณ</string>
+    <string name="ahead_prefix">อีก</string>
+    <string name="ahead_label">คิว จะถึงห้องตรวจ</string>
+    <string name="ahead_next">คุณคือคิวถัดไป</string>
+    <string name="step_num_1" translatable="false">1</string>
+    <string name="step_num_2" translatable="false">2</string>
+    <string name="step_num_3" translatable="false">3</string>
+    <string name="step_num_4" translatable="false">4</string>
+    <string name="step_num_5" translatable="false">5</string>
+    <string name="step_1">จองคิว</string>
+    <string name="step_2">คัดกรอง</string>
+    <string name="step_3">รอพบแพทย์</string>
+    <string name="step_4">ห้องตรวจ</string>
+    <string name="step_5">เสร็จสิ้น</string>
+    <string name="status_live">● อัปเดตอัตโนมัติ · แจ้งเตือนได้แม้ปิดจอ</string>
+    <string name="status_offline">● เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กำลังลองใหม่…</string>
+    <string name="cancel_button">ยกเลิกคิว</string>
+    <string name="cancel_title">ยกเลิกคิว</string>
+    <string name="cancel_message">ต้องการยกเลิกคิวนี้ใช่ไหม? ถ้ายกเลิกแล้วต้องจองใหม่</string>
+    <string name="cancel_confirm">ยกเลิกคิว</string>
+    <string name="cancel_keep">ไม่ยกเลิก</string>
+    <string name="new_booking_button">จองคิวใหม่</string>
+    <string name="notification_off_warning">⚠️ ปิดการแจ้งเตือนของแอปอยู่ แอปจะเตือนไม่ได้เมื่อใกล้ถึงคิว</string>
+    <string name="open_settings">เปิดการตั้งค่า</string>
+    <string name="reliable_button">ให้แจ้งเตือนแน่นอน แม้ปิดจอ</string>
+    <string name="reliable_title">ให้แจ้งเตือนทำงานแน่นอน</string>
+    <string name="reliable_message">มือถือบางยี่ห้อ (เช่น OPPO, realme, Xiaomi, vivo) ปิดแอปเบื้องหลังเพื่อประหยัดแบต อาจทำให้แจ้งเตือนมาช้า\n\nในการตั้งค่าของแอปนี้ กรุณา:\n1. การแจ้งเตือน: เปิดทั้งหมด\n2. การใช้แบตเตอรี่: เลือก \"ไม่จำกัด\" / อนุญาตกิจกรรมเบื้องหลัง\n3. เริ่มอัตโนมัติ (Auto-launch): เปิด</string>
+
+    <!-- Notification channel -->
+    <string name="channel_name">แจ้งเตือนคิว</string>
+    <string name="channel_description">เตือนเมื่อใกล้ถึงคิว และเมื่อถึงคิวเข้าห้องตรวจ</string>
+</resources>
