@@ -10,10 +10,16 @@
   <img src="https://img.shields.io/badge/Java-11-007396?logo=openjdk" alt="Java">
   <img src="https://img.shields.io/badge/Retrofit-REST-48B983" alt="Retrofit">
   <img src="https://img.shields.io/badge/Firebase-Cloud%20Messaging-FFCA28?logo=firebase&logoColor=black" alt="FCM">
+  <a href="https://github.com/Joeboontoub/MhorPorn-Queue-App/actions/workflows/ci.yml"><img src="https://github.com/Joeboontoub/MhorPorn-Queue-App/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/Joeboontoub/MhorPorn-Queue-System"><b>🏥 ระบบหลังบ้าน / Server (Spring Boot)</b></a>
+  &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md">🤝 Contributing</a>
+  &nbsp;·&nbsp;
+  <a href="SECURITY.md">🔒 Security</a>
   &nbsp;·&nbsp;
   <a href="#english">English ↓</a>
 </p>
@@ -64,6 +70,12 @@ com.jojocode.mhorporn
 
 > เวอร์ชัน release บังคับใช้ HTTPS ส่วน debug อนุญาต HTTP เพื่อทดสอบในวงแลน
 
+### เทคโนโลยีที่ใช้
+Java 11 · Android SDK (min 26 / target 37) · Material 3 · Retrofit + Gson · OkHttp WebSocket (STOMP) · Firebase Cloud Messaging · Gradle (Kotlin DSL)
+
+### สัญญาอนุญาต
+[MIT](LICENSE) ถ้าอยากร่วมพัฒนา อ่าน [CONTRIBUTING.md](CONTRIBUTING.md) และแจ้งช่องโหว่ตาม [SECURITY.md](SECURITY.md)
+
 ---
 
 <a id="english"></a>
@@ -79,6 +91,23 @@ The patient app of the [MhorPorn queue system](https://github.com/Joeboontoub/Mh
 - **Alerts with the screen off** (Firebase Cloud Messaging) on a high-importance channel with sound, vibration and lock-screen visibility, when 5 queues remain and when called into the exam room
 - **Battery settings guide** for phones that kill background apps (OPPO, realme, Xiaomi, vivo)
 
+### Code structure
+```
+com.jojocode.mhorporn
+├─ MainActivity            booking screen + find an existing booking + notification permission
+├─ StatusActivity          queue status screen
+├─ MhorPornApp             creates the notification channel at start-up
+├─ api/
+│  ├─ MhorPornApi          Retrofit interface of the REST API
+│  ├─ ApiClient            Retrofit/OkHttp setup; reads error messages from the server
+│  ├─ QueueLiveUpdates     real-time "queue changed" signals over STOMP/WebSocket
+│  └─ *Request / QueueStatus   data sent to and received from the server
+├─ data/BookingStore       remembers the booked queue token (SharedPreferences)
+└─ notify/
+   ├─ QueueMessagingService    receives Firebase push; sends a new device token to the server
+   └─ NotificationHelper       notification channel and display
+```
+
 ### Run
 1. Start the [Spring Boot server](https://github.com/Joeboontoub/MhorPorn-Queue-System) on port 8080
 2. Create a Firebase project, add an Android app with package `com.jojocode.mhorporn`, and put `google-services.json` in `app/`
@@ -89,3 +118,6 @@ Release builds require HTTPS; debug builds allow HTTP for local testing.
 
 ### Tech stack
 Java 11 · Android SDK (min 26 / target 37) · Material 3 · Retrofit + Gson · OkHttp WebSocket (STOMP) · Firebase Cloud Messaging · Gradle (Kotlin DSL)
+
+### License
+[MIT](LICENSE). To contribute, read [CONTRIBUTING.md](CONTRIBUTING.md); to report a vulnerability, see [SECURITY.md](SECURITY.md).

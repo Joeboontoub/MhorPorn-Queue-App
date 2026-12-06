@@ -1,0 +1,6 @@
+# Every change needs the owner's review once required reviews are turned on.
+*                       @Joeboontoub
+/app/src/main/AndroidManifest.xml   @Joeboontoub
+/app/build.gradle.kts   @Joeboontoub
+/gradle/                @Joeboontoub
+/.github/               @Joeboontoub
