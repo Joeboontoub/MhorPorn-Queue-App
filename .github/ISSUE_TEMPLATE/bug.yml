@@ -1,0 +1,43 @@
+name: แจ้งปัญหา / Bug report
+description: แอปทำงานผิด / Something in the app is broken
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **ห้ามใส่ข้อมูลผู้ป่วยจริง** (ชื่อ เลขบัตรประชาชน เบอร์โทร) และห้ามแนบ `google-services.json`
+        ⚠️ **Never include real patient data** (names, ID numbers, phone numbers) or your `google-services.json`.
+  - type: input
+    id: device
+    attributes:
+      label: มือถือและเวอร์ชัน Android / Phone and Android version
+      placeholder: OPPO A78, Android 14
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: ส่วนไหน / Area
+      options:
+        - จองคิว / Booking
+        - หน้าสถานะคิว / Status screen
+        - แจ้งเตือน / Notifications
+        - ค้นหาคิวเดิม / Find booking
+        - อื่น ๆ / Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: เกิดอะไรขึ้น และควรเป็นอย่างไร / What happened, and what should happen
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: ทำอย่างไรจึงเกิด / Steps to reproduce
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logcat หรือภาพหน้าจอ / Logcat or screenshots
+      render: text

@@ -1,0 +1,71 @@
+# Runs on every pull request and on main. The ruleset on main requires the "check-build" job to pass.
+# It checks the bilingual docs, verifies the Gradle wrapper, then builds the debug APK and runs the
+# unit tests and Android lint. The real google-services.json is not in git, so CI writes a placeholder
+# with fake values: enough to build, it cannot talk to Firebase.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Least privilege: this workflow only needs to read the code. It has no secrets and deploys nothing.
+permissions:
+  contents: read
+
+# A new push to the same branch cancels the run that is still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Actions are pinned to a full commit SHA (not a tag) so a moved or hijacked tag
+      # cannot change what runs. Dependabot keeps the SHAs up to date.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Bilingual docs
+        run: node scripts/check-bilingual.mjs
+
+      # gradle-wrapper.jar is a binary that runs on every build. A pull request could swap it for a
+      # malicious one, so compare it with Gradle's official checksum before running anything.
+      - name: Verify Gradle wrapper
+        run: |
+          version=$(sed -n 's#^distributionUrl=.*/gradle-\(.*\)-bin\.zip$#\1#p' gradle/wrapper/gradle-wrapper.properties)
+          expected=$(curl -fsSL "https://services.gradle.org/distributions/gradle-${version}-wrapper.jar.sha256")
+          echo "${expected}  gradle/wrapper/gradle-wrapper.jar" | sha256sum --check
+
+      # The Gradle daemon is configured to run on JDK 25 (gradle/gradle-daemon-jvm.properties).
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+          cache: gradle
+
+      - name: Placeholder Firebase config
+        run: |
+          cat > app/google-services.json <<'JSON'
+          {
+            "project_info": { "project_number": "000000000000", "project_id": "ci-placeholder" },
+            "client": [{
+              "client_info": {
+                "mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+                "android_client_info": { "package_name": "com.jojocode.mhorporn" }
+              },
+              "api_key": [{ "current_key": "ci-placeholder-not-a-real-key" }]
+            }],
+            "configuration_version": "1"
+          }
+          JSON
+
+      - name: Build, unit tests and lint
+        run: ./gradlew --no-daemon assembleDebug testDebugUnitTest lintDebug

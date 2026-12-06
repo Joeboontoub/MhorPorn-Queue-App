@@ -17,3 +17,8 @@ local.properties
 # Local config / Firebase app config (each developer uses their own)
 server.properties
 app/google-services.json
+
+# Never commit secrets
+.env*
+*.jks
+*.keystore
