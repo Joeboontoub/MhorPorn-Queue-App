@@ -54,6 +54,11 @@ changes, run the app against a local server and try the flow.
 7. **Do not weaken the repository protection.** Keep CI least-privilege (`permissions: contents: read`), without
    secrets or deploy steps, keep actions pinned to full commit SHAs, keep the wrapper check, and do not remove the
    `check-build` job, which the `main` ruleset requires. Why: the repository is public.
+8. **Ask the maintainer before anything hard to undo or visible to others**: publishing or sharing a build, creating
+   or using a signing keystore, pushing, force-pushing, deleting files or branches, and merging pull requests.
+   Explain what will happen and wait for a yes; approval for one action does not cover the next.
+   Why: an installed app cannot be recalled, a lost or leaked signing key cannot be replaced for the same app, and a
+   force push can lose work that no new commit brings back.
 
 ## Workflow
 
